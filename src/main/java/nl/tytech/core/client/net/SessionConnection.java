@@ -633,7 +633,7 @@ public class SessionConnection {
                     TLogger.warning(wexp.getMessage());
                     setProcessing(true);// server session is busy, try again later
                     return false;
-                case SSL_HANDSHAKE_FAILED:
+                case TLS_HANDSHAKE_FAILED:
                     type = ConnectionEvent.CONNECTION_FAILURE;
                     offline = true;
                     break;

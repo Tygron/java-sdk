@@ -73,7 +73,7 @@ public enum TStatus {
 
     GATEWAY_TIMEOUT(Status.GATEWAY_TIMEOUT),
 
-    SSL_HANDSHAKE_FAILED(525, "SSL handshake failed"), // identical to Cloudflare error code
+    TLS_HANDSHAKE_FAILED(525, "TLS handshake failed"), // identical to Cloudflare error code
 
     CONNECTION_FAILED(526, "Cannot establish a connection to the Server"), // tygron unique
 

@@ -392,7 +392,7 @@ public abstract class Item implements Serializable, Comparable<Item> {
 
         String result = StringUtils.EMPTY;
         try {
-            if (field.get(object) instanceof String name && !StringUtils.validFilename(name, null)) {
+            if (field.get(object) instanceof String name && !StringUtils.validFilename(name)) {
                 result += "\nInvalid asset name in field: " + field.getName() + " [" + name + "] of item " + getClass().getSimpleName()
                         + " " + getID() + ".";
             }

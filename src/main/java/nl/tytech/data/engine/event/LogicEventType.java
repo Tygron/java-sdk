@@ -26,6 +26,7 @@ import static nl.tytech.core.net.serializable.MapLink.NEIGHBORHOODS;
 import static nl.tytech.core.net.serializable.MapLink.NET_CLUSTERS;
 import static nl.tytech.core.net.serializable.MapLink.NET_LINES;
 import static nl.tytech.core.net.serializable.MapLink.NET_LOADS;
+import static nl.tytech.core.net.serializable.MapLink.NET_SETTINGS;
 import static nl.tytech.core.net.serializable.MapLink.OVERLAYS;
 import static nl.tytech.core.net.serializable.MapLink.SCENARIOS;
 import static nl.tytech.core.net.serializable.MapLink.SPECIAL_EFFECTS;
@@ -86,7 +87,7 @@ public enum LogicEventType implements SessionEventTypeEnum {
     AREA_SET_ATTRIBUTE(Integer[].class, String.class, double[].class, Boolean.class),
 
     @EventParamData(editor = true, desc = "Per entry in the array, set the value of the Attribute for the Area", params = { "Areas",
-            "Attributes", "Value Array", "Update Indicators (optional)" })
+            "Attributes", "Value Array", "Update Indicators (optional)" }, defaults = { "", "", "", "true" })
     @EventIDField(sameLength = true, links = { AREAS, }, params = { 0 }, nullable = { 3 })
     AREAS_SET_ATTRIBUTES(Integer[].class, String[].class, double[].class, Boolean.class),
 
@@ -342,12 +343,13 @@ public enum LogicEventType implements SessionEventTypeEnum {
             case BUILDING_SET_ATTRIBUTE, BUILDING_SET_ATTRIBUTES, UNDO_LAST_BUILDING_ACTION -> BUILDINGS;
 
             // note: forces load update not cluster
-            case NET_CLUSTER_SET_LOAD_ATTRIBUTE, NET_CLUSTERS_SET_LOAD_ATTRIBUTES, NET_CLUSTERS_SET_STATE -> NET_LOADS;
+            case NET_CLUSTER_SET_LOAD_ATTRIBUTE, NET_CLUSTER_SET_LOAD_ATTRIBUTES, NET_CLUSTERS_SET_LOAD_ATTRIBUTES, NET_CLUSTERS_SET_STATE -> NET_LOADS;
             case NET_CLUSTER_SET_FRACTION_CONNECTED, NET_CLUSTERS_SET_DEFAULT_FRACTION_CONNECTED -> NET_CLUSTERS;
             case NET_LINE_SET_ATTRIBUTE, NET_LINES_SET_ATTRIBUTE, NET_LINES_SET_ATTRIBUTES -> NET_LINES;
             case MAP_DIRECT_SELL_LAND -> STAKEHOLDERS;
             case MONEY_TRANSFER_ADD, MONEY_TRANSFERS_SET_APPROVED -> MONEY_TRANSFERS;
             case ZONE_SET_ATTRIBUTE, ZONES_SET_ATTRIBUTES -> ZONES;
+            case SET_NET_SETTING_BOOLEAN -> NET_SETTINGS;
             default -> null;
         };
     }

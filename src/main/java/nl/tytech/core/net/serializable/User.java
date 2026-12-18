@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import nl.tytech.data.core.item.Item;
 import nl.tytech.data.core.item.Moment;
+import nl.tytech.util.SkipObfuscation;
 import nl.tytech.util.StringUtils;
 
 /**
@@ -26,7 +27,7 @@ import nl.tytech.util.StringUtils;
  *
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class User implements Serializable {
+public class User implements Serializable, SkipObfuscation {
 
     public enum AccessLevel {
 
@@ -62,7 +63,15 @@ public class User implements Serializable {
      */
     private static final String NAME_CHARS = "a-zA-ZÀ-ȕ0-9 -";
 
-    public static final int PASSWD_MIN_LENGHT = 8;
+    /**
+     * Very minimal length used only for backwards compatibility
+     */
+    public static final int PASSWD_BASE_LENGHT = 8;
+
+    /**
+     * Minimal length used for new passwords
+     */
+    public static final int PASSWD_MIN_LENGHT = 12;
 
     public static final int PASSWD_DEFAULT_LENGHT = 16;
 
@@ -102,7 +111,7 @@ public class User implements Serializable {
 
     public static final boolean validPasswd(String password, int minLength) {
         return password != null //
-                && password.length() >= Math.max(PASSWD_MIN_LENGHT, minLength) //
+                && password.length() >= Math.max(PASSWD_BASE_LENGHT, minLength) //
                 && password.length() <= PASSWD_MAX_LENGHT //
                 && StandardCharsets.US_ASCII.newEncoder().canEncode(password);
     }

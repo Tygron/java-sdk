@@ -66,7 +66,7 @@ public class GPUCluster implements Serializable, Comparable<GPUCluster> {
 
     public enum PeerAccess {
 
-        STANDALONE(0.5), PCI(1.0), NVLINK(1.5);
+        STANDALONE(0.5), PCI(1.0), NVLINK(1.0); // note: nvlink has no extra score for now, change in future?
 
         private final double score;
 

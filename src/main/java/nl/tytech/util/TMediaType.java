@@ -43,6 +43,11 @@ public class TMediaType extends MediaType {
     public static final String IMAGE_GIF = "image/gif";
 
     /**
+     * Mime Type for BMP images
+     */
+    public static final String IMAGE_BMP = "image/bmp";
+
+    /**
      * Mime Type for GeoTIFF and TIFF images
      */
     public static final String IMAGE_TIFF = "image/tiff";
@@ -134,9 +139,14 @@ public class TMediaType extends MediaType {
     public static final String APPLICATION_PDF = "application/pdf";
 
     /**
+     * Mime Type for JavaScript libraries.
+     */
+    public static final String APPLICATION_JAVASCRIPT = "application/javascript";
+
+    /**
      * Mime Type for JavaScript libraries in UTF-8 encoding.
      */
-    public static final String APPLICATION_JAVASCRIPT_UTF8 = "application/javascript" + CHARSET_UTF8;
+    public static final String APPLICATION_JAVASCRIPT_UTF8 = APPLICATION_JAVASCRIPT + CHARSET_UTF8;
 
     /**
      * Mime Type for plain text in UTF-8 encoding.
@@ -152,5 +162,10 @@ public class TMediaType extends MediaType {
      * Mime Sup Type header
      */
     public static final String SUBTYPE = "subtype";
+
+    /**
+     * Unknown Mime Type
+     */
+    public static final String UNKNOWN = "content/unknown";
 
 }

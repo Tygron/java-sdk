@@ -52,6 +52,10 @@ public enum ServerConfig {
 
     public static final ServerConfig getForAddress(String address) {
 
+        // strip web address down to pure DNS address
+        if (address != null && address.endsWith("/") && address.startsWith(WebUtils.HTTPS)) {
+            address = address.substring(0, address.length() - 1).replace(WebUtils.HTTPS, "");
+        }
         for (ServerConfig server : ServerConfig.values()) {
             if (server.address.equalsIgnoreCase(address)) {
                 return server; // first is default server

@@ -577,7 +577,7 @@ public class RestManager {
             Format outputFormat) throws TWebApplicationException {
 
         // validate format
-        if (outputFormat != Format.JSON && outputFormat != Format.TJSON) {
+        if (outputFormat != Format.JSON && outputFormat != Format.TJSON && outputFormat != Format.BINARY) {
             throw new TWebApplicationException(TStatus.BAD_REQUEST, "Invalid query format: " + outputFormat);
         }
 
@@ -866,7 +866,7 @@ public class RestManager {
         String urlInfo = target.getUri().toString() + " (" + method + ")";
         if (e instanceof SocketTimeoutException || e.getCause() instanceof SSLException
                 || "Already Connected".equalsIgnoreCase(e.getMessage())) {
-            throw new TWebApplicationException(TStatus.SSL_HANDSHAKE_FAILED, "SSL Failure", urlInfo);
+            throw new TWebApplicationException(TStatus.TLS_HANDSHAKE_FAILED, "TLS Failure", urlInfo);
 
         } else if (e instanceof SocketTimeoutException || e.getCause() instanceof SocketTimeoutException) {
             throw new TWebApplicationException(TStatus.REQUEST_TIMEOUT, "Connection Timeout", urlInfo);

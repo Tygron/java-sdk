@@ -156,7 +156,7 @@ public class PDResult {
 
         if (remainder < 0) {
             if (remainder < -ParametricDesign.MARGIN) {
-                TLogger.severe("Adjusting remainder from: " + remainder + " -> 0");
+                TLogger.severe("Adjusting remainder from: " + MathUtils.round(remainder, 2) + " -> 0");
             }
             remainder = 0;
         }
